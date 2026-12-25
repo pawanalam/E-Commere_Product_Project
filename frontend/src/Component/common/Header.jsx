@@ -40,9 +40,6 @@ export default function Header() {
                     </Link>
                 </div>
 
-                {/* <Link className="site-login-link" to="/login">
-                    Log in <span aria-hidden="true">→</span>
-                </Link> */}
                 {isLoggedIn ? (
                     <button className="site-login-link" onClick={handleLogout}>
                         Logout <span aria-hidden="true">→</span>

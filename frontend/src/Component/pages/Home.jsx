@@ -29,8 +29,9 @@ export default function Home() {
     const loginhandel = () => {
         const userExist = localStorage.getItem("token");
         if (!userExist) {
-         navigate("/login")
-        }else{
+            alert("please login first")
+            navigate("/login")
+        } else {
             alert("login sucessfully")
         }
     }

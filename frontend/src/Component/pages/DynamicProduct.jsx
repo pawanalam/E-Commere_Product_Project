@@ -30,6 +30,7 @@ export default function DynamicProduct() {
         const token = localStorage.getItem("token");
 
         if (!token) {
+            alert("please login first")
             navigate("/login");
         } else {
             alert("login sucessfully")

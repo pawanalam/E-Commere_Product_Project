@@ -7,6 +7,9 @@ import RootLayout from './Component/common/RootLayout';
 import DynamicProduct from './Component/pages/DynamicProduct';
 import Register from './Component/pages/Register';
 import Login from './Component/pages/Login';
+import About from './Component/pages/About';
+import Services from './Component/pages/Services';
+import Contact from './Component/pages/Contact';
 
 function App() {
 
@@ -19,6 +22,9 @@ function App() {
             <Route path='/products/:id' element={<DynamicProduct />} />
             <Route path='/register' element={<Register/>} />
             <Route path='/login' element={<Login />} />
+            <Route path='/about' element={<About />} />
+            <Route path='/services' element={<Services />} />
+            <Route path='/contact' element={<Contact />} />
           </Route>
         </Routes>
       </BrowserRouter>
