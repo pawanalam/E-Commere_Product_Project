@@ -1,0 +1,11 @@
+1.npm install jsonwebtoken
+- Backend: Generates JWT tokens and verifies them using a secret key.
+- Frontend: Receives the token and sends it with protected API requests.
+
+2.after male folder of .env do this 
+  -npm install dotenv
+  - this require to use file of .env
+
+  Then, at the very top of server.js, write:
+    -require("dotenv").config();
+     
