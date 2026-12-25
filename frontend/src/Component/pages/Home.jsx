@@ -35,9 +35,22 @@ export default function Home() {
             alert("login sucessfully")
         }
     }
-    return (
+
+    // search bar 
+    const [search, setSearch] = useState("");
+
+    const findProduct = Products.filter((item) => {
+        return item.category.toLowerCase().includes(search.toLowerCase())
+    })
+
+    return (<>
         <main className="storefront" id="home">
             <section className="storefront-heading">
+                <input type="text"
+                placeholder='Fillter by category.....'
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
                 <p className="storefront-eyebrow">CURATED FOR YOU</p>
                 <h1>Find your next favorite</h1>
                 <p className="storefront-description">
@@ -47,9 +60,9 @@ export default function Home() {
 
             <section className="product-grid" id="products" aria-label="Products">
 
-                {Products.length > 0 ? (
+                {findProduct.length > 0 ? (
                     <>
-                        {Products.map((obj, index) => (
+                        {findProduct.map((obj, index) => (
                             <article className="product-card" key={obj._id || index}>
                                 <div className="product-card-art" aria-hidden="true">
                                     <span className="product-art-orbit product-art-orbit-one" />
@@ -98,12 +111,12 @@ export default function Home() {
                 ) : (
                     <>
                         <div>
-                            <p>{Products}</p>
                             <p>🙄data not fount....</p>
                         </div>
                     </>
                 )}
             </section>
         </main>
+    </>
     )
 }
