@@ -20,6 +20,9 @@ export default function Login() {
                 password
             })
 
+            // Store JWT token
+            localStorage.setItem("token", response.data.token);
+
             setMessage(response.data.message);
 
             setTimeout(() => {

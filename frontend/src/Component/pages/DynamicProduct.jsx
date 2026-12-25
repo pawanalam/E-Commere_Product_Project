@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import './DynamicProduct.css'
 
 export default function DynamicProduct() {
     const { id } = useParams();
 
     const [product, setProduct] = useState(null);
+
+    const navigate = useNavigate();
 
     const singleProduct = async () => {
         const response = await fetch(`http://localhost:5000/api/products/${id}`)
@@ -22,6 +24,19 @@ export default function DynamicProduct() {
     useEffect(() => {
         singleProduct();
     }, [id]);
+
+    // identify the user login or not 
+    const ckeckLogin = () => {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            navigate("/login");
+        } else {
+            alert("login sucessfully")
+            // navigate("/Product");
+        }
+
+    }
 
     return (
         <main className="dynamic-product-page">
@@ -40,10 +55,16 @@ export default function DynamicProduct() {
                         <p className="dynamic-product-price">₹{product.price}</p>
                         <p className="dynamic-product-description">{product.description}</p>
                         <div className="dynamic-product-actions">
-                            <button className="dynamic-add-to-cart" type="button">
+                            <button
+                                className="dynamic-add-to-cart" type="button"
+                                onClick={ckeckLogin}
+                            >
                                 Add to cart
                             </button>
-                            <button className="dynamic-buy-now" type="button">
+                            <button
+                                className="dynamic-buy-now" type="button"
+                                onClick={ckeckLogin}
+                            >
                                 Buy now
                             </button>
                         </div>

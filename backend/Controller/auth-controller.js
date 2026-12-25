@@ -46,24 +46,6 @@ const SinglePRoduct = async (req, res) => {
             });
         }
 
-        // Generate JWT Token
-        const token = jwt.sign(
-            { id: findSingleUser._id },
-            process.env.JWT_SECRET,
-            { expiresIn: "1d" }
-        );
-
-        // Send token to frontend
-        return res.status(200).json({
-            message: "Login successful",
-            token: token,
-            user: {
-                id: findSingleUser._id,
-                name: findSingleUser.name,
-                email: findSingleUser.email
-            }
-        });
-
         res.status(200).json({
             message: "Product fetched successfully",
             Products: findSingleUser
@@ -116,6 +98,7 @@ const register = async (req, res) => {
 
 }
 
+// "/login "
 const login = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -134,10 +117,23 @@ const login = async (req, res) => {
             });
         }
 
-        return res.status(200).json({
-            message: "Login successful"
-        });
+        // Generate JWT Token
+        const token = jwt.sign(
+            { id: user._id },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
 
+        // Send token to frontend
+        return res.status(200).json({
+            message: "Login successful",
+            token: token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
 
     } catch (error) {
         return res.status(500).json({

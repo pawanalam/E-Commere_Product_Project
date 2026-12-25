@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import './Home.css'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function Home() {
     const [Products, setProducts] = useState([]);
+
+    const navigate = useNavigate()
 
     const getProducts = async () => {
 
@@ -22,6 +24,16 @@ export default function Home() {
     useEffect(() => {
         getProducts();
     }, [])
+
+    // it check user login or not 
+    const loginhandel = () => {
+        const userExist = localStorage.getItem("token");
+        if (!userExist) {
+         navigate("/login")
+        }else{
+            alert("login sucessfully")
+        }
+    }
     return (
         <main className="storefront" id="home">
             <section className="storefront-heading">
@@ -67,11 +79,14 @@ export default function Home() {
                                     </div>
 
                                     <div className="product-card-actions">
-                                        <button className="add-to-cart-button" type="button">
+                                        <button
+                                            className="add-to-cart-button" type="button"
+                                            onClick={loginhandel}
+                                        >
                                             Add to cart
                                         </button>
 
-                                        <Link  to={`/products/${obj._id}`} className="view-details-Link">
+                                        <Link to={`/products/${obj._id}`} className="view-details-Link">
                                             View details
                                         </Link>
                                     </div>
