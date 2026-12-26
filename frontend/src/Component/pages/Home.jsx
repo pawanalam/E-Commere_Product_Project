@@ -47,7 +47,7 @@ export default function Home() {
         <main className="storefront" id="home">
             <section className="storefront-heading">
                 <input type="text"
-                placeholder='Fillter by category.....'
+                    placeholder='Filter by category...'
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -58,54 +58,48 @@ export default function Home() {
                 </p>
             </section>
 
-            <section className="product-grid" id="products" aria-label="Products">
+            <section onClick={loginhandel} className="product-grid" id="products" aria-label="Products">
 
                 {findProduct.length > 0 ? (
                     <>
                         {findProduct.map((obj, index) => (
-                            <article className="product-card" key={obj._id || index}>
-                                <div className="product-card-art" aria-hidden="true">
-                                    <span className="product-art-orbit product-art-orbit-one" />
-                                    <span className="product-art-orbit product-art-orbit-two" />
-                                    <span className="product-art-mark">✦</span>
-                                    <span className="product-art-caption">PICKED FOR YOU</span>
-                                    {obj.image && (
-                                        <img
-                                            className="product-card-image"
-                                            src={obj.image}
-                                            alt={obj.name}
-                                        />
-                                    )}
-                                </div>
-
-                                <div className="product-card-content">
-                                    <div className="product-card-topline">
-                                        <span className="product-brand">{obj.brand}</span>
-                                        <span className="product-rating">★ {obj.rating}</span>
+                            <Link
+                                key={obj._id || index}
+                                to={`/products/${obj._id}`}
+                                className="view-details-Link"
+                            >
+                                <article className="product-card">
+                                    <div className="product-card-art" aria-hidden="true">
+                                        <span className="product-art-orbit product-art-orbit-one" />
+                                        <span className="product-art-orbit product-art-orbit-two" />
+                                        <span className="product-art-mark">✦</span>
+                                        <span className="product-art-caption">PICKED FOR YOU</span>
+                                        {obj.image && (
+                                            <img
+                                                className="product-card-image"
+                                                src={obj.image}
+                                                alt={obj.name}
+                                            />
+                                        )}
                                     </div>
 
-                                    <h2 className="product-name">{obj.name}</h2>
-                                    <p className="product-description">{obj.description}</p>
+                                    <div className="product-card-content">
+                                        <div className="product-card-topline">
+                                            <span className="product-brand">{obj.brand}</span>
+                                            <span className="product-rating">★ {obj.rating}</span>
+                                        </div>
 
-                                    <div className="product-card-meta">
-                                        <span className="product-price">{obj.price}</span>
-                                        <span className="product-stock">{obj.stock} in stock</span>
+                                        <h2 className="product-name">{obj.name}</h2>
+                                        <p className="product-description">{obj.description}</p>
+
+                                        <div className="product-card-meta">
+                                            <span className="product-price">{obj.price}</span>
+                                            <span className="product-stock">{obj.stock} in stock</span>
+                                        </div>
+
                                     </div>
-
-                                    <div className="product-card-actions">
-                                        <button
-                                            className="add-to-cart-button" type="button"
-                                            onClick={loginhandel}
-                                        >
-                                            Add to cart
-                                        </button>
-
-                                        <Link to={`/products/${obj._id}`} className="view-details-Link">
-                                            View details
-                                        </Link>
-                                    </div>
-                                </div>
-                            </article>
+                                </article>
+                            </Link>
                         ))}
                     </>
                 ) : (
@@ -116,7 +110,7 @@ export default function Home() {
                     </>
                 )}
             </section>
-        </main>
+        </main >
     </>
     )
 }
