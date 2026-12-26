@@ -36,7 +36,7 @@ export default function Home() {
         }
     }
 
-    // search bar 
+    // search bar ---------------//---------------------//---------------------//-----------//
     const [search, setSearch] = useState("");
 
     const findProduct = Products.filter((item) => {
