@@ -1,0 +1,303 @@
+
+[
+  {
+    "name": "iPhone 15",
+    "description": "Apple iPhone 15 with 128GB storage and advanced camera.",
+    "price": 69999,
+    "category": "Electronics",
+    "brand": "Apple",
+    "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500",
+    "stock": 25,
+    "rating": 4.8
+  },
+  {
+    "name": "Samsung Galaxy S24",
+    "description": "Samsung smartphone with AMOLED display and powerful processor.",
+    "price": 59999,
+    "category": "Electronics",
+    "brand": "Samsung",
+    "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500",
+    "stock": 30,
+    "rating": 4.7
+  },
+  {
+    "name": "MacBook Air M2",
+    "description": "Apple MacBook Air M2 with 8GB RAM and 256GB SSD.",
+    "price": 89999,
+    "category": "Laptops",
+    "brand": "Apple",
+    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500",
+    "stock": 15,
+    "rating": 4.9
+  },
+  {
+    "name": "HP Pavilion Laptop",
+    "description": "HP Pavilion laptop with Intel Core i5 processor and 16GB RAM.",
+    "price": 62999,
+    "category": "Laptops",
+    "brand": "HP",
+    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
+    "stock": 20,
+    "rating": 4.5
+  },
+  {
+    "name": "Sony Wireless Headphones",
+    "description": "Wireless headphones with noise cancellation and premium sound.",
+    "price": 4999,
+    "category": "Accessories",
+    "brand": "Sony",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    "stock": 50,
+    "rating": 4.6
+  },
+  {
+    "name": "Nike Air Max Shoes",
+    "description": "Comfortable running shoes suitable for sports and daily use.",
+    "price": 5999,
+    "category": "Footwear",
+    "brand": "Nike",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+    "stock": 40,
+    "rating": 4.5
+  },
+  {
+    "name": "Adidas Running Shoes",
+    "description": "Lightweight running shoes designed for comfort and performance.",
+    "price": 4499,
+    "category": "Footwear",
+    "brand": "Adidas",
+    "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500",
+    "stock": 35,
+    "rating": 4.4
+  },
+  {
+    "name": "Men's Cotton T-Shirt",
+    "description": "Premium cotton t-shirt suitable for everyday casual wear.",
+    "price": 799,
+    "category": "Fashion",
+    "brand": "Puma",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+    "stock": 100,
+    "rating": 4.2
+  },
+  {
+    "name": "Men's Denim Jeans",
+    "description": "Classic slim-fit denim jeans with comfortable stretchable fabric.",
+    "price": 1499,
+    "category": "Fashion",
+    "brand": "Levis",
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500",
+    "stock": 60,
+    "rating": 4.3
+  },
+  {
+    "name": "Casual Wrist Watch",
+    "description": "Elegant wristwatch with stylish design for everyday use.",
+    "price": 2499,
+    "category": "Accessories",
+    "brand": "Fossil",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    "stock": 25,
+    "rating": 4.5
+  },
+  {
+    "name": "Canon DSLR Camera",
+    "description": "Professional DSLR camera for photography and video recording.",
+    "price": 45999,
+    "category": "Electronics",
+    "brand": "Canon",
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+    "stock": 10,
+    "rating": 4.8
+  },
+  {
+    "name": "Travel Backpack",
+    "description": "Waterproof backpack suitable for travel, college and office.",
+    "price": 1799,
+    "category": "Bags",
+    "brand": "Skybags",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+    "stock": 45,
+    "rating": 4.3
+  },
+  {
+    "name": "Apple AirPods Pro",
+    "description": "Wireless earbuds with active noise cancellation and clear audio.",
+    "price": 24999,
+    "category": "Accessories",
+    "brand": "Apple",
+    "image": "https://images.unsplash.com/photo-1603351154351-5e2d0600bb77?w=500",
+    "stock": 30,
+    "rating": 4.8
+  },
+  {
+    "name": "Samsung 4K Smart TV",
+    "description": "55-inch 4K Ultra HD Smart LED television.",
+    "price": 54999,
+    "category": "Electronics",
+    "brand": "Samsung",
+    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500",
+    "stock": 12,
+    "rating": 4.6
+  },
+  {
+    "name": "LG Refrigerator",
+    "description": "Double-door refrigerator with energy-efficient cooling technology.",
+    "price": 32999,
+    "category": "Home Appliances",
+    "brand": "LG",
+    "image": "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500",
+    "stock": 15,
+    "rating": 4.4
+  },
+  {
+    "name": "Voltas Air Conditioner",
+    "description": "1.5 Ton split air conditioner with energy-efficient cooling.",
+    "price": 38999,
+    "category": "Home Appliances",
+    "brand": "Voltas",
+    "image": "https://images.unsplash.com/photo-1631545806609-7c0b8d5e4e4d?w=500",
+    "stock": 18,
+    "rating": 4.5
+  },
+  {
+    "name": "Men's Leather Wallet",
+    "description": "Stylish leather wallet with multiple card slots.",
+    "price": 999,
+    "category": "Accessories",
+    "brand": "WildHorn",
+    "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500",
+    "stock": 70,
+    "rating": 4.2
+  },
+  {
+    "name": "Office Chair",
+    "description": "Ergonomic office chair with comfortable cushioning and adjustable height.",
+    "price": 5499,
+    "category": "Furniture",
+    "brand": "GreenSoul",
+    "image": "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=500",
+    "stock": 20,
+    "rating": 4.3
+  },
+  {
+    "name": "Bluetooth Speaker",
+    "description": "Portable Bluetooth speaker with powerful bass and long battery life.",
+    "price": 1999,
+    "category": "Electronics",
+    "brand": "JBL",
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    "stock": 55,
+    "rating": 4.6
+  },
+  {
+    "name": "Men's Sunglasses",
+    "description": "Stylish UV-protected sunglasses for outdoor activities.",
+    "price": 1299,
+    "category": "Fashion",
+    "brand": "Ray-Ban",
+    "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",
+    "stock": 40,
+    "rating": 4.4
+  },
+  {
+    "name": "Dell Inspiron Laptop",
+    "description": "Dell Inspiron laptop with Intel Core i5 processor and 512GB SSD.",
+    "price": 57999,
+    "category": "Laptops",
+    "brand": "Dell",
+    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500",
+    "stock": 18,
+    "rating": 4.5
+  },
+  {
+    "name": "OnePlus 12",
+    "description": "OnePlus smartphone with fast charging and high-resolution camera.",
+    "price": 64999,
+    "category": "Electronics",
+    "brand": "OnePlus",
+    "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500",
+    "stock": 22,
+    "rating": 4.7
+  },
+  {
+    "name": "Men's Formal Shirt",
+    "description": "Slim-fit formal shirt suitable for office and business meetings.",
+    "price": 1199,
+    "category": "Fashion",
+    "brand": "Van Heusen",
+    "image": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500",
+    "stock": 65,
+    "rating": 4.3
+  },
+  {
+    "name": "Puma Sports Jacket",
+    "description": "Lightweight sports jacket with comfortable fabric and modern design.",
+    "price": 2999,
+    "category": "Fashion",
+    "brand": "Puma",
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500",
+    "stock": 28,
+    "rating": 4.4
+  },
+  {
+    "name": "Electric Kettle",
+    "description": "Stainless steel electric kettle with automatic shut-off feature.",
+    "price": 1299,
+    "category": "Home Appliances",
+    "brand": "Prestige",
+    "image": "https://images.unsplash.com/photo-1609946860441-a9f6c6c3c4c6?w=500",
+    "stock": 45,
+    "rating": 4.2
+  },
+  {
+    "name": "Microwave Oven",
+    "description": "Digital microwave oven suitable for heating and cooking food.",
+    "price": 8999,
+    "category": "Home Appliances",
+    "brand": "IFB",
+    "image": "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=500",
+    "stock": 16,
+    "rating": 4.5
+  },
+  {
+    "name": "Gaming Mouse",
+    "description": "RGB gaming mouse with adjustable DPI and ergonomic design.",
+    "price": 1499,
+    "category": "Accessories",
+    "brand": "Logitech",
+    "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=500",
+    "stock": 55,
+    "rating": 4.6
+  },
+  {
+    "name": "Mechanical Gaming Keyboard",
+    "description": "Mechanical keyboard with RGB backlighting and responsive keys.",
+    "price": 3499,
+    "category": "Accessories",
+    "brand": "Redragon",
+    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
+    "stock": 32,
+    "rating": 4.7
+  },
+  {
+    "name": "Leather Office Bag",
+    "description": "Premium laptop office bag with multiple storage compartments.",
+    "price": 2499,
+    "category": "Bags",
+    "brand": "American Tourister",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+    "stock": 25,
+    "rating": 4.4
+  },
+  {
+    "name": "Yoga Mat",
+    "description": "Non-slip exercise yoga mat suitable for yoga and fitness workouts.",
+    "price": 899,
+    "category": "Fitness",
+    "brand": "Boldfit",
+    "image": "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=500",
+    "stock": 60,
+    "rating": 4.3
+  }
+]
