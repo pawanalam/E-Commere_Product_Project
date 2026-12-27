@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 import './Register.css'
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function Register() {
 
@@ -132,12 +132,10 @@ export default function Register() {
 
                         <button type="submit">Create account <span aria-hidden="true">→</span></button>
                     </form>
-
-
-
                     <p className="register-reassurance">
-                        <span aria-hidden="true">✦</span> Your details stay safe with us.
+                        New to Shpoee? <Link to="/login">All ready have account</Link>
                     </p>
+
                 </div>
             </section>
 

@@ -29,10 +29,7 @@ export default function Home() {
     const loginhandel = () => {
         const userExist = localStorage.getItem("token");
         if (!userExist) {
-            alert("please login first")
             navigate("/login")
-        } else {
-            alert("login sucessfully")
         }
     }
 
@@ -53,9 +50,6 @@ export default function Home() {
                 />
                 <p className="storefront-eyebrow">CURATED FOR YOU</p>
                 <h1>Find your next favorite</h1>
-                <p className="storefront-description">
-                    Thoughtfully picked products, ready to make your day a little better.
-                </p>
             </section>
 
             <section onClick={loginhandel} className="product-grid" id="products" aria-label="Products">

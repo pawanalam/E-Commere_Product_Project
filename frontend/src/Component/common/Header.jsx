@@ -10,6 +10,7 @@ export default function Header() {
         localStorage.removeItem("token");
         navigate("/login");
     };
+
     return (
         <header className="site-header">
             <nav className="site-navigation" aria-label="Main navigation">
@@ -31,7 +32,7 @@ export default function Header() {
                         Services
                     </Link>
 
-                    <Link to={"/products"}>
+                    <Link to={isLoggedIn ? "/products" : "/login"}>
                         Products
                     </Link>
 
@@ -40,16 +41,18 @@ export default function Header() {
                     </Link>
                 </div>
 
-                {isLoggedIn ? (
-                    <button className="site-login-link" onClick={handleLogout}>
-                        Logout <span aria-hidden="true">→</span>
-                    </button>
-                ) : (
-                    <Link className="site-login-link" to="/login">
-                        <span aria-hidden="true">→</span> Login 
-                    </Link>
-                )}
-            </nav>
-        </header>
+                {
+                    isLoggedIn ? (
+                        <button className="site-login-link" onClick={handleLogout}>
+                            Logout <span aria-hidden="true">→</span>
+                        </button>
+                    ) : (
+                        <Link className="site-login-link" to="/login">
+                            <span aria-hidden="true">→</span> Login
+                        </Link>
+                    )
+                }
+            </nav >
+        </header >
     )
 }

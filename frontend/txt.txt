@@ -1,1 +1,5 @@
 we can use same url of fetching in another file
+
+git 
+ to get the updated code in existing file using github
+ git pull origin main 

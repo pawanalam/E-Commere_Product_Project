@@ -21,13 +21,13 @@ function App() {
           <Route element={<RootLayout />} >
             <Route path='/' element={<Home />} />
             <Route path='/products/:id' element={<DynamicProduct />} />
-            <Route path='/register' element={<Register/>} />
-            <Route path='/login' element={<Login />} />
             <Route path='/about' element={<About />} />
             <Route path='/services' element={<Services />} />
             <Route path='/contact' element={<Contact />} />
-            <Route path='/products' element={<Products/>} />
+            <Route path='/products' element={<Products />} />
           </Route>
+          <Route path='/register' element={<Register />} />
+          <Route path='/login' element={<Login />} />
         </Routes>
       </BrowserRouter>
     </>

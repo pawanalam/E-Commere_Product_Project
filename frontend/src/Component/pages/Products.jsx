@@ -1,51 +1,4 @@
-// import React, { useEffect, useState } from 'react'
-// import axios from 'axios'
 
-// export default function Products() {
-//     const [Products, setProducts] = useState([]);
-//     // const [error, setError] = useState("");
-
-//     const productData = async () => {
-
-//         try {
-//             const responce = await axios.get("http://localhost:5000/api/");
-
-//             setProducts(responce.data.products)
-
-//         } catch (error) {
-//             alert(error.responce.data.message);
-//         }
-//     }
-
-//     useEffect(() => {
-//         productData();
-//     }, [])
-
-//     // ---------------------------------------------------------------------------------
-//     const [value, setvalue] = useState("");
-//     const dataFilter = Products.filter((item) => {
-//         return item.category.toLowerCase().includes(value.toLowerCase())
-//     })
-
-//     const enter = (e) => {
-//         setvalue(e.target.innerText);
-//     }
-
-//     return (
-//         <>
-//            
-//             {dataFilter.map((obj, index) => {
-//                 return (
-//                     <>
-//                         <h1>{obj.name}</h1>
-//                     </>
-//                 )
-//             })}
-//         </>
-//     )
-// }
-
-// --------------------------------------------------------------------------------------
 import React, { useEffect, useState } from 'react'
 import './Home.css'
 import { Link, useNavigate } from 'react-router-dom';
@@ -78,8 +31,6 @@ export default function Products() {
         if (!userExist) {
             alert("please login first")
             navigate("/login")
-        } else {
-            alert("login sucessfully")
         }
     }
 
@@ -107,6 +58,9 @@ export default function Products() {
                 <button type="button" onClick={enter}>Clothing</button>
                 <button type="button" onClick={enter}>Electronics</button>
                 <button type="button" onClick={enter}>Accessories</button>
+                <button type="button" onClick={enter}>Watches</button>
+                <button type="button" onClick={enter}>Furniture</button>
+                <button type="button" onClick={enter}>Home Decor</button>
             </nav>
             <section onClick={loginhandel} className="product-grid" id="products" aria-label="Products">
 
