@@ -1,7 +1,7 @@
 const express = require("express")
 const router = express.Router();
 
-const {home,SinglePRoduct,register,login} = require("../Controller/auth-controller")
+const {home,SinglePRoduct,register,login,addToCart} = require("../Controller/auth-controller")
 
 router.route("/").get(home);
 router.route("/products/:id").get(SinglePRoduct)

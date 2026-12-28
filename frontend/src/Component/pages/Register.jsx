@@ -2,36 +2,30 @@ import React, { useState } from 'react'
 import axios from 'axios'
 import './Register.css'
 import { Link, useNavigate } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+
 
 export default function Register() {
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm();
+    
+// -------------------------------------------------------------------------------------------
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
 
     const navigate = useNavigate();
 
-    const registerSubmit = async (e) => {
-        e.preventDefault();
+    const registerSubmit = async (data) => {
+        // e.preventDefault();
 
         try {
-            const userData = {
-                name,
-                email,
-                password
-            };
-
-            // you cna give also that way 
-            // const userData = {
-            //     name: name,
-            //     email: email,
-            //     password: password
-            // };
 
             const Response = await axios.post("http://localhost:5000/api/register",
-                userData
+                data
             )
             // data is not predefined. It is a property provided by Axios.
             setMessage(Response.data.message);
@@ -96,39 +90,77 @@ export default function Register() {
                     )}
                     {error && <p className="register-error" role="alert">{error}</p>}
 
-                    <form className="register-form" onSubmit={registerSubmit}>
+                    <form
+                        className="register-form"
+                        //   onSubmit={registerSubmit}
+                        onSubmit={handleSubmit(registerSubmit)}
+                    >
+
                         <label htmlFor="register-name">Your name</label>
                         <input
                             id="register-name"
                             type="text"
-                            name="name"
                             placeholder="e.g. Alex Morgan"
-                            autoComplete="name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
+                            {...register("name", {
+                                required: "Name is required",
+                                minLength: {
+                                    value: 3,
+                                    message: "Name must contain at least 3 characters"
+                                }
+                            })}
                         />
+                        {errors.name && (
+                            <p className="register-error">
+                                {errors.name.message}
+                            </p>
+                        )}
 
                         <label htmlFor="register-email">Email address</label>
                         <input
                             id="register-email"
                             type="email"
-                            name="email"
                             placeholder="you@example.com"
-                            autoComplete="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            {...register("email", {
+                                required: "Email is required",
+                                pattern: {
+                                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                    message: "Please enter a valid email address"
+                                }
+                            })}
                         />
+                        {errors.email && (
+                            <p className="register-error">
+                                {errors.email.message}
+                            </p>
+                        )}
 
                         <label htmlFor="register-password">Password</label>
                         <input
                             id="register-password"
                             type="password"
-                            name="password"
                             placeholder="Create a password"
                             autoComplete="new-password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            {...register("password", {
+                                required: "Password is required",
+                                minLength: {
+                                    value: 8,
+                                    message: "Password must contain at least 8 characters"
+                                },
+                                maxLength: {
+                                    value: 20,
+                                    message: "Password cannot exceed 20 characters"
+                                },
+                                pattern: {
+                                    value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
+                                    message: "Password must contain uppercase, lowercase, number and special character"
+                                }
+                            })}
                         />
+                        {errors.password && (
+                            <p className="register-error">
+                                {errors.password.message}
+                            </p>
+                        )}
 
                         <button type="submit">Create account <span aria-hidden="true">→</span></button>
                     </form>

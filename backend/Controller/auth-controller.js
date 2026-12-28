@@ -22,6 +22,7 @@ const home = async (req, res) => {
             products: product
         });
 
+
     } catch (error) {
 
         res.status(500).json({
@@ -141,5 +142,6 @@ const login = async (req, res) => {
         });
     }
 }
+
 
 module.exports = { home, SinglePRoduct, register, login };

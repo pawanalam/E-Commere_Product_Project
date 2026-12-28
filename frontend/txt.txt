@@ -3,3 +3,6 @@ we can use same url of fetching in another file
 git 
  to get the updated code in existing file using github
  git pull origin main 
+
+ for register form 
+ npm install react-hook-form

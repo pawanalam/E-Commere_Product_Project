@@ -9,14 +9,20 @@ export default function Home() {
 
     const getProducts = async () => {
 
-        const responce = await fetch("http://localhost:5000/api/");
+        try {
+            const responce = await fetch("http://localhost:5000/api/");
 
-        const data = await responce.json();
+            const data = await responce.json();
 
-        if (responce.ok) {
-            setProducts(data.products)
-        } else {
-            setProducts(data.products)
+            if (responce.ok) {
+                setProducts(data.products)
+            } else {
+                setProducts(data.products)
+            }
+        } catch (error) {
+            setError("Unable to connect to the server!");
+            console.error(error);
+
         }
 
     }
