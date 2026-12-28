@@ -1,0 +1,25 @@
+{
+  "name": "e-commere_product_project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm start --prefix backend\" \"npm run dev --prefix frontend\" ",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pawanalam/E-Commere_Product_Project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pawanalam/E-Commere_Product_Project/issues"
+  },
+  "homepage": "https://github.com/pawanalam/E-Commere_Product_Project#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
