@@ -87,6 +87,13 @@
     transform: scaleX(1);
 }
 
+.site-account-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
 .site-login-link {
     display: inline-flex;
     flex-shrink: 0;
@@ -110,9 +117,38 @@
     background: #eeedff;
 }
 
+.site-profile-link {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid #e4e3f6;
+    border-radius: 14px;
+    background: #f7f6ff;
+    color: #5149c1;
+    place-items: center;
+    transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.site-profile-link:hover {
+    transform: translateY(-1px);
+    background: #eeedff;
+    box-shadow: 0 5px 14px rgba(98, 91, 212, 0.12);
+}
+
+.site-profile-link svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
 .site-brand:focus-visible,
 .site-navigation-links a:focus-visible,
-.site-login-link:focus-visible {
+.site-login-link:focus-visible,
+.site-profile-link:focus-visible {
     border-radius: 5px;
     outline: 3px solid rgba(98, 91, 212, 0.35);
     outline-offset: 4px;
@@ -148,11 +184,26 @@
         bottom: 15px;
     }
 
+    .site-account-actions {
+        gap: 6px;
+    }
+
     .site-login-link {
         min-height: 38px;
         gap: 5px;
         padding: 0 10px;
         font-size: 0.76rem;
+    }
+
+    .site-profile-link {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .site-profile-link svg {
+        width: 20px;
+        height: 20px;
     }
 }
 
@@ -177,7 +228,8 @@
 @media (prefers-reduced-motion: reduce) {
     .site-navigation-links a,
     .site-navigation-links a::after,
-    .site-login-link {
+    .site-login-link,
+    .site-profile-link {
         transition: none;
     }
 }

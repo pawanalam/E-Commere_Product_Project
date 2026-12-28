@@ -12,8 +12,7 @@ export default function DynamicProduct() {
     const singleProduct = async () => {
         const response = await fetch(`http://localhost:5000/api/products/${id}`)
         const data = await response.json();
-        console.log(data);
-
+        // console.log(data);
 
         if (response.ok) {
             setProduct(data.Products);

@@ -41,17 +41,33 @@ export default function Header() {
                     </Link>
                 </div>
 
-                {
-                    isLoggedIn ? (
-                        <button className="site-login-link" onClick={handleLogout}>
-                            Logout <span aria-hidden="true">→</span>
-                        </button>
-                    ) : (
-                        <Link className="site-login-link" to="/login">
-                            <span aria-hidden="true">→</span> Login
-                        </Link>
-                    )
-                }
+                <div className="site-account-actions">
+                    {
+                        isLoggedIn ? (
+                            <button className="site-login-link" onClick={handleLogout}>
+                                Logout <span aria-hidden="true">→</span>
+                            </button>
+                        ) : (
+                            <Link className="site-login-link" to="/login">
+                                <span aria-hidden="true">→</span> Login
+                            </Link>
+                        )
+                    }
+
+                    <Link
+                        className="site-profile-link"
+                        to={isLoggedIn ? "/profile" : "/login"}
+                        aria-label={isLoggedIn ? "Your profile" : "Sign in to view your profile"}
+                        title={isLoggedIn ? "Your profile" : "Sign in to view your profile"}
+                    >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="8" r="3.5" />
+                            <path d="M5.5 20c.7-3.5 3.1-5.3 6.5-5.3s5.8 1.8 6.5 5.3" />
+                        </svg>
+                    </Link>
+                </div>
+
+
             </nav >
         </header >
     )

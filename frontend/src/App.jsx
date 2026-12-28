@@ -11,6 +11,7 @@ import About from './Component/pages/About';
 import Services from './Component/pages/Services';
 import Contact from './Component/pages/Contact';
 import Products from './Component/pages/Products';
+import UserProfile from './Component/pages/UserProfile';
 
 function App() {
 
@@ -25,6 +26,7 @@ function App() {
             <Route path='/services' element={<Services />} />
             <Route path='/contact' element={<Contact />} />
             <Route path='/products' element={<Products />} />
+            <Route path='/profile' element={<UserProfile/>} />
           </Route>
           <Route path='/register' element={<Register />} />
           <Route path='/login' element={<Login />} />
