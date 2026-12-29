@@ -5,6 +5,8 @@ import { Link, useNavigate } from 'react-router-dom';
 
 export default function Products() {
     const [Products, setProducts] = useState([]);
+    const [category, setCategory] = useState("All");
+    const categories = ["All", "Shoes", "Clothing", "Electronics", "Accessories", "Watches", "Furniture", "Home Decor"];
 
     const navigate = useNavigate()
 
@@ -35,34 +37,29 @@ export default function Products() {
     }
 
     // seareching bars 
-    const [value, setvalue] = useState("");
-    const dataFilter = Products.filter((item) => {
-        if (value == "All") {
-            return item
-        } else {
-
-            return item.category.toLowerCase().includes(value.toLowerCase())
-        }
-    })
-
-    const enter = (e) => {
-        setvalue(e.target.innerText);
-    }
+    const dataFilter = Products.filter((item) =>
+        category === "All" || item.category.toLowerCase().includes(category.toLowerCase())
+    );
 
     return (<>
         <main className="storefront" id="home">
-
-            <nav className="product-category-filters" aria-label="Filter products by category">
-                <button type="button" onClick={enter}>All</button>
-                <button type="button" onClick={enter}>Shoes</button>
-                <button type="button" onClick={enter}>Clothing</button>
-                <button type="button" onClick={enter}>Electronics</button>
-                <button type="button" onClick={enter}>Accessories</button>
-                <button type="button" onClick={enter}>Watches</button>
-                <button type="button" onClick={enter}>Furniture</button>
-                <button type="button" onClick={enter}>Home Decor</button>
-            </nav>
-            <section onClick={loginhandel} className="product-grid" id="products" aria-label="Products">
+            <div className="products-layout">
+                <aside className="product-category-sidebar">
+                    <h2>Categories</h2>
+                    <nav className="product-category-filters" aria-label="Filter products by category">
+                        {categories.map((item) => (
+                            <button
+                                key={item}
+                                type="button"
+                                onClick={() => setCategory(item)}
+                                aria-pressed={category === item}
+                            >
+                                {item}
+                            </button>
+                        ))}
+                    </nav>
+                </aside>
+                <section onClick={loginhandel} className="product-grid" id="products" aria-label="Products">
 
                 {dataFilter.length > 0 ? (
                     <>
@@ -113,7 +110,8 @@ export default function Products() {
                         </div>
                     </>
                 )}
-            </section>
+                </section>
+            </div>
         </main >
     </>
     )
