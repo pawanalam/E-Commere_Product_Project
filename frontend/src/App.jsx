@@ -12,6 +12,11 @@ import Services from './Component/pages/Services';
 import Contact from './Component/pages/Contact';
 import Products from './Component/pages/Products';
 import UserProfile from './Component/pages/UserProfile';
+import AdmineLogin from './Component/Admine/AdmineLogin';
+import Dashboard from './Component/Admine/Dashboard';
+import EditProduct from './Component/Admine/EditProduct';
+import AddProduct from './Component/Admine/AddProduct';
+import RootAdmine from './Component/Admine/RootAdmine';
 
 function App() {
 
@@ -26,10 +31,19 @@ function App() {
             <Route path='/services' element={<Services />} />
             <Route path='/contact' element={<Contact />} />
             <Route path='/products' element={<Products />} />
-            <Route path='/profile' element={<UserProfile/>} />
+            <Route path='/profile' element={<UserProfile />} />
           </Route>
           <Route path='/register' element={<Register />} />
           <Route path='/login' element={<Login />} />
+
+          {/* admine */}
+          <Route path='/adminelogin' element={<AdmineLogin />} />
+          <Route element={<RootAdmine />}>
+            <Route path='/dashboard' element={<Dashboard />} />
+            <Route path='/editproduct' element={<EditProduct />} />
+            <Route path='/addproduct' element={<AddProduct />} />
+          </Route>
+
         </Routes>
       </BrowserRouter>
     </>

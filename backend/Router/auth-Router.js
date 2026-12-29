@@ -10,4 +10,10 @@ router.route("/register").post(register)
 router.route("/login").post(login)
 router.route("/profile").get( authMiddleware, getUserProfile);
 
+// admine 
+const {admineLogin,Dashboard} = require("../Controller/auth-admine");
+router.route("/adminelogin").post(admineLogin);
+router.route("/dashboard").get(Dashboard);
+
+
 module.exports = router;

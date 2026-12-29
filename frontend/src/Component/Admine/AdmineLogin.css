@@ -1,0 +1,131 @@
+.admin-login-page {
+    display: grid;
+    min-height: calc(100vh - 150px);
+    padding: 48px 20px;
+    place-items: center;
+    background:
+        radial-gradient(circle at 16% 12%, rgba(108, 99, 222, 0.15), transparent 22rem),
+        radial-gradient(circle at 90% 86%, rgba(255, 181, 126, 0.14), transparent 24rem),
+        #f6f7fb;
+    color: #24283d;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.admin-login-panel {
+    width: min(100%, 460px);
+    padding: clamp(28px, 6vw, 48px);
+    border: 1px solid rgba(75, 79, 117, 0.1);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 24px 70px rgba(37, 43, 74, 0.12);
+}
+
+.admin-login-eyebrow {
+    margin: 0 0 12px;
+    color: #6b63d9;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+.admin-login-panel h1 {
+    margin: 0;
+    color: #24283d;
+    font-size: clamp(1.9rem, 6vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.admin-login-description {
+    margin: 10px 0 28px;
+    color: #777b8d;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-login-form label {
+    margin-top: 8px;
+    color: #363a50;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.admin-login-form input {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1px solid #dfe1eb;
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    color: #24283d;
+    font: inherit;
+    font-size: 0.92rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.admin-login-form input::placeholder {
+    color: #a1a4b2;
+}
+
+.admin-login-form input:focus {
+    border-color: #7068d8;
+    box-shadow: 0 0 0 4px rgba(98, 91, 212, 0.13);
+}
+
+.admin-login-form button {
+    min-height: 50px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #625bd4;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 750;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.admin-login-form button:hover {
+    background: #5149c1;
+}
+
+.admin-login-form button:active {
+    transform: scale(0.99);
+}
+
+.admin-login-form button:focus-visible {
+    outline: 3px solid rgba(98, 91, 212, 0.35);
+    outline-offset: 3px;
+}
+
+.admin-login-message {
+    margin: 0 0 16px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+}
+
+.admin-login-error {
+    background: #fff0ef;
+    color: #a63e3e;
+}
+
+.admin-login-success {
+    background: #edf8f1;
+    color: #368258;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-login-form input,
+    .admin-login-form button {
+        transition: none;
+    }
+}

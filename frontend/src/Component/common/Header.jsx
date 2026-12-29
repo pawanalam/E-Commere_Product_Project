@@ -65,6 +65,7 @@ export default function Header() {
                             <path d="M5.5 20c.7-3.5 3.1-5.3 6.5-5.3s5.8 1.8 6.5 5.3" />
                         </svg>
                     </Link>
+                    <Link to={"/adminelogin"}>admine</Link>
                 </div>
 
 

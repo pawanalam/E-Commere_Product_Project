@@ -1,0 +1,199 @@
+.admin-dashboard {
+    min-height: calc(100vh - 150px);
+    padding: 56px clamp(20px, 6vw, 88px) 80px;
+    background:
+        radial-gradient(circle at 8% 0%, rgba(108, 99, 222, 0.13), transparent 25rem),
+        linear-gradient(180deg, #f8f9fd 0%, #f2f4f9 100%);
+    color: #24283d;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.admin-dashboard-header,
+.admin-dashboard-products {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.admin-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 36px;
+    padding: 38px clamp(24px, 5vw, 56px);
+    border: 1px solid rgba(75, 79, 117, 0.08);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 18px 48px rgba(37, 43, 74, 0.07);
+}
+
+.admin-dashboard-eyebrow {
+    margin: 0 0 12px;
+    color: #6b63d9;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+.admin-dashboard-header h1 {
+    margin: 0;
+    color: #24283d;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+}
+
+.admin-dashboard-description {
+    margin: 12px 0 0;
+    color: #777b8d;
+    font-size: 0.98rem;
+}
+
+.admin-dashboard-stat {
+    display: grid;
+    min-width: 180px;
+    padding: 20px 24px;
+    border: 1px solid rgba(98, 91, 212, 0.13);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f0efff, #f9f8ff);
+}
+
+.admin-dashboard-stat-label {
+    color: #656a80;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.admin-dashboard-stat strong {
+    margin: 4px 0 2px;
+    color: #5149c1;
+    font-size: 2.4rem;
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+}
+
+.admin-dashboard-stat-note {
+    color: #85899a;
+    font-size: 0.78rem;
+}
+
+.admin-dashboard-products {
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid rgba(75, 79, 117, 0.08);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 14px 40px rgba(37, 43, 74, 0.05);
+}
+
+.admin-dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-dashboard-section-heading h2 {
+    margin: 0;
+    color: #24283d;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.admin-dashboard-section-heading p {
+    margin: 6px 0 0;
+    color: #85899a;
+    font-size: 0.88rem;
+}
+
+.admin-dashboard-count {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #eeedff;
+    color: #5149c1;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 22px;
+}
+
+.admin-dashboard-grid .product-card {
+    min-width: 0;
+}
+
+.admin-dashboard-grid .product-card-art {
+    min-height: 180px;
+}
+
+.admin-dashboard-grid .product-description {
+    -webkit-line-clamp: 2;
+}
+
+.admin-dashboard-message {
+    display: grid;
+    min-height: 190px;
+    margin: 0;
+    padding: 32px 20px;
+    place-content: center;
+    border: 1px dashed rgba(75, 79, 117, 0.2);
+    border-radius: 18px;
+    color: #777b8d;
+    text-align: center;
+}
+
+.admin-dashboard-message h3 {
+    margin: 10px 0 4px;
+    color: #34384e;
+    font-size: 1.05rem;
+}
+
+.admin-dashboard-message p {
+    margin: 0;
+}
+
+.admin-dashboard-empty-icon {
+    color: #7068d8;
+    font-size: 1.8rem;
+}
+
+.admin-dashboard-error {
+    border-color: rgba(185, 60, 60, 0.25);
+    background: #fff7f6;
+    color: #a63e3e;
+}
+
+@media (max-width: 640px) {
+    .admin-dashboard {
+        padding: 36px 16px 56px;
+    }
+
+    .admin-dashboard-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 22px;
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .admin-dashboard-stat {
+        min-width: 0;
+    }
+
+    .admin-dashboard-products {
+        padding: 22px 16px;
+        border-radius: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-dashboard-grid .product-card {
+        transition: none;
+    }
+}
