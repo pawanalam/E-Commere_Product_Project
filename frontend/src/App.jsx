@@ -37,12 +37,12 @@ function App() {
           <Route path='/login' element={<Login />} />
 
           {/* admine */}
-          <Route path='/adminelogin' element={<AdmineLogin />} />
           <Route element={<RootAdmine />}>
             <Route path='/dashboard' element={<Dashboard />} />
             <Route path='/editproduct' element={<EditProduct />} />
             <Route path='/addproduct' element={<AddProduct />} />
           </Route>
+          <Route path='/adminelogin' element={<AdmineLogin />} />
 
         </Routes>
       </BrowserRouter>

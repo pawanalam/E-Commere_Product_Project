@@ -1,6 +1,6 @@
 const Product = require("../Module/Product");
 
-const admineLogin = async(req, res) => {
+const admineLogin = async (req, res) => {
 
     try {
         const { email, password } = req.body;
@@ -24,7 +24,7 @@ const admineLogin = async(req, res) => {
 
 }
 
-const Dashboard = async(req, res) => {
+const Dashboard = async (req, res) => {
     try {
 
         const products = await Product.find({})
@@ -44,4 +44,52 @@ const Dashboard = async(req, res) => {
     }
 }
 
-module.exports = { admineLogin, Dashboard }
+const AddProduct = async (req, res) => {
+    try {
+        const {
+            name,
+            description,
+            price,
+            category,
+            brand,
+            image,
+            stock,
+            rating
+        } = req.body;
+
+        const newProduct = new Product({
+            name,
+            description,
+            price,
+            category,
+            brand,
+            image,
+            stock,
+            rating
+        });
+
+        if (!name || !description || !price || !category || !brand || !image || !stock || !rating) {
+            return res.status(400).json({
+                message: "All fields are required"
+            });
+        }
+
+        const savedProduct = await newProduct.save();
+
+        if (!savedProduct) {
+            return res.status(400).json({
+                message: "Product not created"
+            });
+        }
+
+        res.status(201).json({
+            message: "Product added successfully",
+            product: savedProduct
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+}
+module.exports = { admineLogin, Dashboard, AddProduct }

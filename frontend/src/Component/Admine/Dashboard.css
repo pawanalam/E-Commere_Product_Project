@@ -131,9 +131,9 @@
     min-height: 180px;
 }
 
-.admin-dashboard-grid .product-description {
+/* .admin-dashboard-grid .product-description {
     -webkit-line-clamp: 2;
-}
+} */
 
 .admin-dashboard-message {
     display: grid;
