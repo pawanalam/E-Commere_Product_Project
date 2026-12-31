@@ -39,8 +39,8 @@ function App() {
           {/* admine */}
           <Route element={<RootAdmine />}>
             <Route path='/dashboard' element={<Dashboard />} />
-            <Route path='/editproduct' element={<EditProduct />} />
             <Route path='/addproduct' element={<AddProduct />} />
+            <Route path='/editproduct' element={<EditProduct/>} />
           </Route>
           <Route path='/adminelogin' element={<AdmineLogin />} />
 

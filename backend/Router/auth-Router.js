@@ -11,10 +11,12 @@ router.route("/login").post(login)
 router.route("/profile").get( authMiddleware, getUserProfile);
 
 // admine 
-const {admineLogin,Dashboard,AddProduct} = require("../Controller/auth-admine");
+const {admineLogin,Dashboard,AddProduct,UpdateProduct,DeleteProduct} = require("../Controller/auth-admine");
 router.route("/adminelogin").post(admineLogin);
 router.route("/dashboard").get(Dashboard);
 router.route("/addproduct").post(AddProduct);
+router.route("/edituser/:id").put(UpdateProduct);
+router.route("/deleteproduct/:id").delete(DeleteProduct);
 
 
 module.exports = router;

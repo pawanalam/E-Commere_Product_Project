@@ -1,5 +1,6 @@
 const Product = require("../Module/Product");
 
+// Seller authenticate 
 const admineLogin = async (req, res) => {
 
     try {
@@ -24,6 +25,7 @@ const admineLogin = async (req, res) => {
 
 }
 
+// Dashboard
 const Dashboard = async (req, res) => {
     try {
 
@@ -44,6 +46,7 @@ const Dashboard = async (req, res) => {
     }
 }
 
+// Addproduct 
 const AddProduct = async (req, res) => {
     try {
         const {
@@ -92,4 +95,70 @@ const AddProduct = async (req, res) => {
         });
     }
 }
-module.exports = { admineLogin, Dashboard, AddProduct }
+
+// upadte product
+const UpdateProduct = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const product = await Product.findById(id);
+        if (!product) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+        const { name, description, price, category, brand, image, stock, rating } = req.body;
+
+        const user = await Product.updateOne(
+            { _id: id }, {
+            $set: {
+                name: name,
+                description: description,
+                price: price,
+                category: category,
+                brand: brand,
+                image: image,
+                stock: stock,
+                rating: rating
+            }
+        })
+
+        if (user.matchedCount === 0) {
+            return res.status(404).json({
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Product updated successfully",
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+}
+
+// delete product
+const DeleteProduct = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const product = await Product.findByIdAndDelete(id);
+
+        if (!product) {
+            return res.status(404).json({
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Product deleted successfully"
+        });
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+}
+
+module.exports = { admineLogin, Dashboard, AddProduct, UpdateProduct, DeleteProduct }

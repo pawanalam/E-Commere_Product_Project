@@ -1,4 +1,59 @@
+.admin-content:has(> .product-category-filters) {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(100vh - 68px);
+}
+
+.admin-content > .product-category-filters {
+    position: sticky;
+    top: 88px;
+    display: flex;
+    max-height: calc(100vh - 108px);
+    flex-direction: column;
+    gap: 8px;
+    align-self: start;
+    margin: 20px 0 20px 20px;
+    padding: 18px 14px;
+    overflow-y: auto;
+    border: 1px solid rgba(75, 79, 117, 0.08);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 10px 28px rgba(37, 43, 74, 0.06);
+}
+
+.admin-content > .product-category-filters button {
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #62677c;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: left;
+    transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.admin-content > .product-category-filters button:hover,
+.admin-content > .product-category-filters button[aria-pressed="true"] {
+    background: #eeedff;
+    color: #5149c1;
+}
+
+.admin-content > .product-category-filters button[aria-pressed="true"] {
+    box-shadow: inset 3px 0 #7068d8;
+}
+
+.admin-content > .product-category-filters button:focus-visible {
+    outline: 3px solid rgba(98, 91, 212, 0.35);
+    outline-offset: 2px;
+}
+
 .admin-dashboard {
+    min-width: 0;
     min-height: calc(100vh - 150px);
     padding: 56px clamp(20px, 6vw, 88px) 80px;
     background:
@@ -168,7 +223,26 @@
     color: #a63e3e;
 }
 
+@media (max-width: 900px) {
+    .admin-content:has(> .product-category-filters) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-content > .product-category-filters {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        max-height: none;
+        margin: 18px 20px 0;
+    }
+}
+
 @media (max-width: 640px) {
+    .admin-content > .product-category-filters {
+        margin: 14px 14px 0;
+        padding: 12px;
+    }
+
     .admin-dashboard {
         padding: 36px 16px 56px;
     }
@@ -193,6 +267,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .admin-content > .product-category-filters button {
+        transition: none;
+    }
+
     .admin-dashboard-grid .product-card {
         transition: none;
     }

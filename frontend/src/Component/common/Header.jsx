@@ -65,7 +65,18 @@ export default function Header() {
                             <path d="M5.5 20c.7-3.5 3.1-5.3 6.5-5.3s5.8 1.8 6.5 5.3" />
                         </svg>
                     </Link>
-                    <Link to={"/adminelogin"}>admine</Link>
+                    <Link
+                        className="site-admin-link"
+                        to="/adminelogin"
+                        aria-label="Open admin login"
+                        title="Admin login"
+                    >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3l7 3v5c0 4.6-2.8 8.2-7 10-4.2-1.8-7-5.4-7-10V6l7-3z" />
+                            <path d="M9.5 12.2l1.7 1.7 3.5-3.8" />
+                        </svg>
+                        <span>Admin</span>
+                    </Link>
                 </div>
 
 

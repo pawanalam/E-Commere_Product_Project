@@ -33,15 +33,15 @@ function RootAdmine() {
             <aside id="admin-sidebar-navigation" className="admin-sidebar">
                 <p className="admin-sidebar-label">MANAGEMENT</p>
                 <nav className="admin-sidebar-navigation" aria-label="Admin navigation">
-                    <NavLink to="/dashboard" end onClick={() => setMenuOpen(false)}>
+                    <NavLink to="/dashboard" end >
                         <span aria-hidden="true">▦</span>
                         Dashboard
                     </NavLink>
-                    <NavLink to="/addproduct" onClick={() => setMenuOpen(false)}>
+                    <NavLink to="/addproduct" >
                         <span aria-hidden="true">＋</span>
                         Add product
                     </NavLink>
-                    <NavLink to="/editproduct" onClick={() => setMenuOpen(false)}>
+                    <NavLink to="/editproduct" >
                         <span aria-hidden="true">✎</span>
                         Edit products
                     </NavLink>

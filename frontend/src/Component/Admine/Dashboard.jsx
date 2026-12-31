@@ -6,6 +6,8 @@ function Dashboard() {
     const [products, setProducts] = useState([]);
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(true);
+    const [category, setCategory] = useState("All");
+    const categories = ["All", "Shoes", "Clothing", "Electronics", "Accessories", "Watches", "Furniture", "Home Decor"];
 
     useEffect(() => {
         const getProducts = async () => {
@@ -21,8 +23,24 @@ function Dashboard() {
 
         getProducts();
     }, []);
-
+    // ------------------------------------------------------------------------------------
+    const dataFilter = products.filter((item) =>
+        category === "All" || item.category.toLowerCase().includes(category.toLowerCase())
+    );
     return (
+        <>
+            <nav className="product-category-filters" aria-label="Filter products by category">
+                {categories.map((item) => (
+                    <button
+                        key={item}
+                        type="button"
+                        onClick={() => setCategory(item)}
+                        aria-pressed={category === item}
+                    >
+                        {item}
+                    </button>
+                ))}
+            </nav>
             <main className="admin-dashboard">
                 <header className="admin-dashboard-header">
                     <div>
@@ -34,7 +52,7 @@ function Dashboard() {
                     </div>
                     <section className="admin-dashboard-stat" aria-label="Total products">
                         <span className="admin-dashboard-stat-label">Total products</span>
-                        <strong>{products.length}</strong>
+                        <strong>{dataFilter.length}</strong>
                         <span className="admin-dashboard-stat-note">in your catalog</span>
                     </section>
                 </header>
@@ -46,7 +64,7 @@ function Dashboard() {
                             <p>Browse your current catalog.</p>
                         </div>
                         <span className="admin-dashboard-count">
-                            {products.length} {products.length === 1 ? "item" : "items"}
+                            {dataFilter.length} {dataFilter.length === 1 ? "item" : "items"}
                         </span>
                     </div>
 
@@ -54,9 +72,9 @@ function Dashboard() {
                         <p className="admin-dashboard-message" role="status">Loading products...</p>
                     ) : error ? (
                         <p className="admin-dashboard-message admin-dashboard-error" role="alert">{error}</p>
-                    ) : products.length > 0 ? (
+                    ) : dataFilter.length > 0 ? (
                         <div className="admin-dashboard-grid">
-                            {products.map((obj) => (
+                            {dataFilter.map((obj) => (
                                 <article className="product-card" key={obj._id || obj.name}>
                                     <div className="product-card-art" aria-hidden="true">
                                         <span className="product-art-orbit product-art-orbit-one" />
@@ -98,6 +116,7 @@ function Dashboard() {
                     )}
                 </section>
             </main>
+        </>
     )
 }
 
